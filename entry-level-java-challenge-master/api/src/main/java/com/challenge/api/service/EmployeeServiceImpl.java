@@ -18,7 +18,6 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final LinkedHashMap<UUID, Employee> employees = new LinkedHashMap<>();
 
     public EmployeeServiceImpl() {
-        // populate 3 mock employees inside the constructorr
         EmployeeImpl emp1 = new EmployeeImpl();
         emp1.setUuid(UUID.randomUUID());
         emp1.setFirstName("Atharv");
@@ -65,7 +64,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public Employee getEmployeeByUuid(UUID uuid) {
         Employee employee = employees.get(uuid);
         if (employee == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with UUID: " + uuid);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         return employee;
     }
